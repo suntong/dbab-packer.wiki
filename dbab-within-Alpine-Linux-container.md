@@ -90,12 +90,23 @@ dig @$server_ip_v +short 101com.com doubleclick.net ads.yahoo.com s0.2mdn.net ex
 10.0.5.5
 10.0.5.5
 93.184.216.34
+```
+
+### Change nameserver
+
+```sh
+echo $server_ip_v
+echo nameserver $server_ip_v | sudo tee /etc/resolv.conf
 
 host 101order.com
 
+```
+
+### Verify dbab pixel server
+
+```sh
 curl -s --head $server_ip_v/any/path/abc.png
 curl -s --head s0.2mdn.net
-
 ```
 
 ## Old method (for reference)
