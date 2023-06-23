@@ -65,8 +65,13 @@ cd /workspace/dbab-packer/build-alpine
 domainname=googleusercontent.com
 server_ip_r=`hostname -I | awk '{print $1}'`
 server_ip_v=`hostname -I | awk '{print $2}'`
-server_ip_6=`ip -6 addr show scope link | sed -n '/^.*inet6 /{s///; s/\/64 scope .*$//; p; q; }'`
-server_ip_6='::1'
+server_ip_6=`ip -6 addr show scope global | sed -n '/^.*inet6 /{s///; s/\/64 scope .*$//; p; q; }'`
+echo % $server_ip_6 %
+
+  # for and cloud VM including gitpod (change device name `end0` if necessary)
+  sudo ip -6 addr add fec0::6/64 dev end0
+  ping -c1 fec0::5
+  server_ip_6=fec0::5
 
 docker rm dbab-alpine -f
 packer build -on-error=ask -var server_domain=$domainname -var server_hostname_v=tyrian -var server_hostname_r=$HOSTNAME -var server_ip_r=$server_ip_r -var server_ip_v=$server_ip_v -var server_ip_6=$server_ip_6 dbab-docker.json
@@ -98,7 +103,10 @@ dig @$server_ip_v +short 101com.com doubleclick.net ads.yahoo.com s0.2mdn.net ex
 echo $server_ip_v
 echo nameserver $server_ip_v | sudo tee /etc/resolv.conf
 
-host 101order.com
+$ host 101order.com
+101order.com has address 10.0.5.5
+101order.com has IPv6 address fec0::5
+101order.com mail is handled by 10 mail.rwgusa.net.
 
 ```
 
@@ -106,8 +114,44 @@ host 101order.com
 
 ```sh
 curl -s --head $server_ip_v/any/path/abc.png
-curl -s --head s0.2mdn.net
-curl -v6 -s --head s0.2mdn.net
+
+$ curl -v6 --head https://101order.com/
+*   Trying fec0::5:443...
+* connect to fec0::5 port 443 failed: Connection refused
+* Failed to connect to 101order.com port 443 after 0 ms: Connection refused
+* Closing connection 0
+curl: (7) Failed to connect to 101order.com port 443 after 0 ms: Connection refused
+
+$ curl -v6 --head http://101order.com/
+*   Trying fec0::5:80...
+* Connected to 101order.com (fec0::5) port 80 (#0)
+> HEAD / HTTP/1.1
+> Host: 101order.com
+> User-Agent: curl/7.81.0
+> Accept: */*
+> 
+* Mark bundle as not supporting multiuse
+* HTTP 1.0, assume close after body
+< HTTP/1.0 200 OK
+HTTP/1.0 200 OK
+< Server: dbab/v1.5
+Server: dbab/v1.5
+< Connection: close
+Connection: close
+< Cache-Control: public, max-age=31536000
+Cache-Control: public, max-age=31536000
+< Content-type: image/gif
+Content-type: image/gif
+< Content-length: 43
+Content-length: 43
+
+$ curl -s6 --head http://s0.2mdn.net/
+HTTP/1.0 200 OK
+Server: dbab/v1.5
+Connection: close
+Cache-Control: public, max-age=31536000
+Content-type: image/gif
+Content-length: 43
 ```
 
 ## Old method (for reference)
