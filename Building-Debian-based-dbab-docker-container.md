@@ -1,4 +1,4 @@
-## Building `dbab` docker container
+## Building Debian based `dbab` docker container
 
 To build with Debian stable (or `stable-backports`) docker as the base, use the new `dbab` package from local, and produce your own docker image named `myid/my-dbab`:
 
