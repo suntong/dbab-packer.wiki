@@ -90,7 +90,7 @@ packer build -on-error=ask -var server_domain=$domainname -var server_hostname_v
 
 ```sh
 docker run -d --net=host --cap-add=NET_ADMIN --volume=/var/lib/misc:/var/lib/misc --name dbab-alpine --hostname dbab-alpine --restart=always sys/dbab-alpine:latest
-docker exec -it dbab-alpine /bin/sh -c 'ls -l /var/lib/misc /etc/dnsmasq.d/; head /etc/dbab/dbab.*'
+docker exec -it dbab-alpine /bin/sh -c 'ls -l /var/lib/misc /etc/dnsmasq.d/; tail -3 /etc/dnsmasq.d/dbab-map.adblock.conf; head /etc/dbab/dbab.*'
 ```
 
 ### Check
