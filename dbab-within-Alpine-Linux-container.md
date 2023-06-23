@@ -18,7 +18,16 @@ A _turn key_ solution as a central LAN server, wrapped in a small docker contain
 
 ### Add necessary tools to gitpod workspace
 
-In terminal,
+Should have been done automatically, check with:
+
+```sh
+packer version
+nfpm -v
+
+dig cnn.com | grep SERVER:
+```
+
+Else, do in terminal:
 
 ```sh
 sudo apt update
