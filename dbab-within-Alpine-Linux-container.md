@@ -107,6 +107,7 @@ host 101order.com
 ```sh
 curl -s --head $server_ip_v/any/path/abc.png
 curl -s --head s0.2mdn.net
+curl -v6 -s --head s0.2mdn.net
 ```
 
 ## Old method (for reference)
