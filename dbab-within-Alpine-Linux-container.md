@@ -77,7 +77,7 @@ server_ip_v=`hostname -I | awk '{print $2}'`
 server_ip_6=`ip -6 addr show scope global | sed -n '/^.*inet6 /{s///; s/\/64 scope .*$//; p; q; }'`
 echo % $server_ip_6 %
 
-  # for and cloud VM including gitpod (change device name `end0` if necessary)
+  # for any cloud VM including gitpod (change device name `end0` if necessary)
   sudo ip -6 addr add fec0::6/64 dev end0
   ping -c1 fec0::5
   server_ip_6=fec0::5
