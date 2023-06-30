@@ -51,7 +51,16 @@ cd build-alpine
 docker build -t sys/dbab-alpine:base .
 ```
 
-### Build dbab alpine apk with nfpm
+### Get dbab alpine apk
+
+#### OPtion 1: Get the latest dbab alpine apk release
+
+```sh
+curl -JLO https://github.com/suntong/dbab/releases/download/1.6.0/dbab_1.6.0-1_all.apk
+ln -vsf dbab_1.6.0-1_all.apk dbab.apk
+```
+
+#### OPtion 2: Build dbab alpine apk from git with nfpm
 
 ```sh
 cd /workspace
