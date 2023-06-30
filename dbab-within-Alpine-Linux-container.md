@@ -33,10 +33,6 @@ Else, do in terminal:
 sudo apt update
 sudo apt install -y packer bind9-dnsutils
 packer version
-
-curl -JLO https://github.com/goreleaser/nfpm/releases/download/v2.30.1/nfpm_2.30.1_amd64.deb
-sudo apt install -y ./nfpm_2.30.1_amd64.deb
-nfpm -v
 ```
 
 ### Provide 2nd IP
@@ -64,6 +60,10 @@ ln -vsf dbab_1.6.0-1_all.apk dbab.apk
 
 ```sh
 cd /workspace
+
+curl -JLO https://github.com/goreleaser/nfpm/releases/download/v2.30.1/nfpm_2.30.1_amd64.deb
+sudo apt install -y ./nfpm_2.30.1_amd64.deb
+nfpm -v
 
 git clone https://github.com/suntong/dbab.git
 cd /workspace/dbab
